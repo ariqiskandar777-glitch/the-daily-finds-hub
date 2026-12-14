@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const stories = [
   ["The edit", "A softer way to wear tailoring", "18 pieces worth saving", "bg-[#c8bd9f]"],
   ["Now trending", "The new neutral is a little unexpected", "Colour notes for the season", "bg-[#c5654c]"],
@@ -13,7 +15,7 @@ export default function Home() {
       <span className="text-xl md:hidden">☰</span>
     </nav>
     <section id="top" className="mx-auto grid min-h-[600px] w-[min(1240px,calc(100%-48px))] grid-cols-1 gap-12 py-12 md:grid-cols-2 md:items-center md:gap-[8%] md:py-16">
-      <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.16em]">Issue 01 — Fashion</p><h1 className="font-serif text-[clamp(68px,9vw,120px)] leading-[.75] tracking-[-.1em]">Find what<br /><em>feels</em> like you.</h1><p className="mt-10 max-w-sm text-base leading-7">A considered guide to the pieces, places and people making everyday style more interesting.</p><a href="#discover" className="mt-7 inline-block border-b border-black pb-2 text-[11px] font-bold uppercase tracking-[.13em]">Start discovering&nbsp; ↘</a></div>
+      <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.16em]">Issue 01 — Fashion</p><h1 className="font-serif text-[clamp(68px,9vw,120px)] leading-[.75] tracking-[-.1em]">Find what<br /><em>feels</em> like you.</h1><p className="mt-10 max-w-sm text-base leading-7">A considered guide to the pieces, places and people making everyday style more interesting.</p><Link href="/fashion" className="mt-7 inline-block border-b border-black pb-2 text-[11px] font-bold uppercase tracking-[.13em]">Open lookbook&nbsp; ↘</Link></div>
       <div role="img" aria-label="Abstract fashion editorial" className="relative min-h-[420px] overflow-hidden bg-[#d8c5a4] md:min-h-[495px]"><div className="absolute left-[12%] top-[9%] aspect-square w-[37%] rounded-full bg-[#ef8b70]" /><div className="absolute bottom-[-15%] right-[7%] h-[71%] w-[44%] rounded-t-full bg-[#49656d] -rotate-[8deg]" /><div className="absolute bottom-[-22%] right-[29%] h-[80%] w-[34%] rounded-t-full bg-[#292522] rotate-[7deg] before:absolute before:left-[22%] before:top-[-12%] before:h-[24%] before:w-[58%] before:rounded-full before:bg-[#e4b398] after:absolute after:left-[12%] after:top-[-18%] after:h-[20%] after:w-[75%] after:rounded-[45%] after:bg-[#28221f]" /><p className="absolute right-[10%] top-[9%] font-serif text-2xl leading-[.86]">New<br />season<br />notes</p><span className="absolute bottom-[6%] left-[8%] text-[11px] tracking-[.2em]">01</span></div>
     </section>
     <div className="mx-auto flex w-[min(1240px,calc(100%-48px))] gap-7 overflow-auto border-y border-[#d8d4ca] py-5 text-[10px] uppercase tracking-[.14em]"><a className="font-bold text-[#ef8b70]" href="#discover">Fashion</a><a href="#soon">Beauty</a><a href="#soon">Culture</a><a href="#soon">Home</a><a href="#soon">Travel</a><a href="#soon">Tech</a><a href="#soon">Sport</a></div>
