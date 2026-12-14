@@ -1,69 +1,25 @@
-import Image from "next/image";
+const stories = [
+  ["The edit", "A softer way to wear tailoring", "18 pieces worth saving", "bg-[#c8bd9f]"],
+  ["Now trending", "The new neutral is a little unexpected", "Colour notes for the season", "bg-[#c5654c]"],
+  ["Wardrobe study", "Five bags with a point of view", "Shapes that earn their space", "bg-[#344554]"],
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main className="overflow-hidden bg-[#f8f6f1] text-[#1d1d1b]">
+    <div className="bg-[#1d1d1b] px-4 py-3 text-center text-[10px] uppercase tracking-[.14em] text-[#f8f6f1]">The Daily Finds Hub is now in its fashion era <span className="ml-3 text-[#d9e179]">Explore the edit ↓</span></div>
+    <nav className="mx-auto flex w-[min(1240px,calc(100%-48px))] items-center justify-between py-7" aria-label="Main navigation">
+      <a href="#top" className="font-serif text-2xl font-bold leading-[.72] tracking-[-.1em]">The Daily<br />Finds Hub</a>
+      <div className="hidden gap-7 text-[11px] uppercase tracking-[.14em] md:flex"><a href="#discover">Discover</a><a href="#journal">Journal</a><a href="#about">About</a></div>
+      <span className="text-xl md:hidden">☰</span>
+    </nav>
+    <section id="top" className="mx-auto grid min-h-[600px] w-[min(1240px,calc(100%-48px))] grid-cols-1 gap-12 py-12 md:grid-cols-2 md:items-center md:gap-[8%] md:py-16">
+      <div><p className="mb-5 text-[10px] font-bold uppercase tracking-[.16em]">Issue 01 — Fashion</p><h1 className="font-serif text-[clamp(68px,9vw,120px)] leading-[.75] tracking-[-.1em]">Find what<br /><em>feels</em> like you.</h1><p className="mt-10 max-w-sm text-base leading-7">A considered guide to the pieces, places and people making everyday style more interesting.</p><a href="#discover" className="mt-7 inline-block border-b border-black pb-2 text-[11px] font-bold uppercase tracking-[.13em]">Start discovering&nbsp; ↘</a></div>
+      <div role="img" aria-label="Abstract fashion editorial" className="relative min-h-[420px] overflow-hidden bg-[#d8c5a4] md:min-h-[495px]"><div className="absolute left-[12%] top-[9%] aspect-square w-[37%] rounded-full bg-[#ef8b70]" /><div className="absolute bottom-[-15%] right-[7%] h-[71%] w-[44%] rounded-t-full bg-[#49656d] -rotate-[8deg]" /><div className="absolute bottom-[-22%] right-[29%] h-[80%] w-[34%] rounded-t-full bg-[#292522] rotate-[7deg] before:absolute before:left-[22%] before:top-[-12%] before:h-[24%] before:w-[58%] before:rounded-full before:bg-[#e4b398] after:absolute after:left-[12%] after:top-[-18%] after:h-[20%] after:w-[75%] after:rounded-[45%] after:bg-[#28221f]" /><p className="absolute right-[10%] top-[9%] font-serif text-2xl leading-[.86]">New<br />season<br />notes</p><span className="absolute bottom-[6%] left-[8%] text-[11px] tracking-[.2em]">01</span></div>
+    </section>
+    <div className="mx-auto flex w-[min(1240px,calc(100%-48px))] gap-7 overflow-auto border-y border-[#d8d4ca] py-5 text-[10px] uppercase tracking-[.14em]"><a className="font-bold text-[#ef8b70]" href="#discover">Fashion</a><a href="#soon">Beauty</a><a href="#soon">Culture</a><a href="#soon">Home</a><a href="#soon">Travel</a><a href="#soon">Tech</a><a href="#soon">Sport</a></div>
+    <section id="discover" className="mx-auto w-[min(1240px,calc(100%-48px))] py-24"><div className="mb-12 grid gap-5 md:grid-cols-[1fr_2fr_1fr]"><p className="text-[10px] font-bold uppercase tracking-[.16em]">The fashion desk</p><h2 className="font-serif text-[clamp(46px,5vw,70px)] leading-[.85] tracking-[-.09em]">Worth a closer look.</h2><p className="text-sm leading-6">Edits for a wardrobe that feels personal, not prescribed.</p></div><div className="grid gap-7 md:grid-cols-3">{stories.map(([kind, title, note, colour], i) => <article key={title}><div className={`relative mb-5 h-[390px] overflow-hidden ${colour}`}><span className="absolute left-[8%] top-[7%] z-10 text-[11px] tracking-[.15em]">0{i + 1}</span><div className="absolute bottom-[-12%] left-[24%] h-[88%] w-[53%] rounded-t-[50%] bg-[#e0a48a] rotate-[9deg]" /><div className="absolute left-[42%] top-[14%] h-[19%] w-[19%] rounded-full bg-[#292522]" /><div className="absolute right-[8%] top-[9%] h-[28%] w-[8%] bg-[#d9e179]" /></div><p className="mb-2 text-[10px] font-bold uppercase tracking-[.15em]">{kind}</p><h3 className="max-w-xs font-serif text-[27px] leading-none tracking-[-.06em]">{title}</h3><p className="mt-5 border-b border-[#d8d4ca] pb-3 text-[10px] uppercase tracking-[.1em]">{note} <span className="float-right text-base">↗</span></p></article>)}</div></section>
+    <section id="journal" className="bg-[#ef8b70] py-24"><div className="mx-auto w-[min(1240px,calc(100%-48px))]"><p className="mb-10 text-[10px] font-bold uppercase tracking-[.16em]">A daily point of view</p><p className="font-serif text-[clamp(68px,10vw,150px)] leading-[.72] tracking-[-.1em]">Less <em>more.</em><br />More <em>you.</em></p><p className="ml-auto mt-12 max-w-sm text-sm leading-6">The Daily Finds Hub is a growing collection of good things, thoughtfully gathered. We&apos;re starting with fashion—because how you get dressed can change how the whole day feels.</p></div></section>
+    <section id="soon" className="mx-auto w-[min(1240px,calc(100%-48px))] py-24"><p className="mb-10 text-[10px] font-bold uppercase tracking-[.16em]">Coming next</p>{["Travel", "Technology", "Sport"].map((item, i) => <div className="flex items-center justify-between border-t border-black py-4 last:border-b" key={item}><h2 className="font-serif text-[clamp(50px,7vw,88px)] leading-none tracking-[-.08em]">{item}</h2><span className="text-[11px] tracking-[.16em]">0{i + 2}</span></div>)}</section>
+    <footer id="about" className="bg-[#1d1d1b] py-12 text-[#f8f6f1]"><div className="mx-auto flex w-[min(1240px,calc(100%-48px))] flex-col gap-7 md:flex-row md:items-end md:justify-between"><p className="font-serif text-3xl font-bold leading-[.72] tracking-[-.1em]">The Daily<br />Finds Hub</p><p className="text-[10px] uppercase tracking-[.13em]">Good things, found daily.</p><p className="text-[10px] uppercase tracking-[.13em]">© 2026</p></div></footer>
+  </main>;
 }
