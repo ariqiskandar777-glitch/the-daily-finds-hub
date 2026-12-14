@@ -18,7 +18,7 @@ async function requireAdmin() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user || !adminEmail || user.email?.toLowerCase() !== adminEmail.toLowerCase()) {
-    redirect("/admin/login");
+    redirect("/editwoi/login");
   }
   return supabase;
 }
@@ -52,6 +52,6 @@ export async function createOutfit(formData: FormData) {
     if (itemError) throw itemError;
   }
   revalidatePath("/"); revalidatePath("/fashion");
-  redirect("/admin");
+  redirect("/editwoi");
 }
 

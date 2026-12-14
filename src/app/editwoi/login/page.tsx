@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState("Open the newest sign-in link in this same browser. If a previous link failed, request a fresh one below.");
   const [loading, setLoading] = useState(false);
 
   async function sendMagicLink(event: FormEvent<HTMLFormElement>) {
