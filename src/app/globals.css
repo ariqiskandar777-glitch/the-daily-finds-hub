@@ -5,12 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
 body {
   margin: 0;
@@ -18,3 +12,21 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.desk {width:min(840px,92%); margin:40px auto; color:#25241f}
+.desk h1,.desk legend,.desk h3 {font:normal clamp(40px,7vw,76px)/1 Georgia;letter-spacing:-.055em;margin:40px 0}
+.desk legend,.desk h3 {font-size:28px;margin:4px 0}
+.desk h2,.desk small {text-transform:uppercase;font:bold 11px Arial;letter-spacing:.14em}
+.desk h2 {margin:48px 0 16px}
+.desk article,.desk fieldset {border-top:1px solid #aaa59c;padding:20px 0;min-width:0}
+.desk article {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desk article div {flex:1;overflow-wrap:anywhere}
+.desk button,.desk a {cursor:pointer;display:inline-block;padding:12px 14px;font:bold 13px Arial;text-decoration:underline;text-underline-offset:4px}
+.desk .primary {background:#24231e;color:white;text-decoration:none}
+.desk label {display:block;margin:16px 0;font:bold 13px Arial}
+.desk :is(input,textarea,select) {display:block;width:100%;padding:12px;background:white;border:1px solid #bbb6ac;margin-top:7px;font:16px/1.5 Arial}
+.desk input[type=color] {height:48px;width:90px;padding:4px}
+.desk .product {padding:16px;background:#f6f4ed;margin:16px 0}
+.desk .tools {position:sticky;bottom:0;padding:14px 0;background:white;border-top:1px solid;margin-top:18px}
+.desk [role=alert] {color:#97251c;padding:10px}
+.desk button:disabled {opacity:.45}

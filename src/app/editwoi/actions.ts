@@ -1,57 +1,38 @@
 "use server";
-
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { admin } from "@/lib/entries";
+import { categories } from "@/lib/categories";
+import { readForm } from "@/lib/editor";
 
-const adminEmail = process.env.ADMIN_EMAIL;
-
-function text(formData: FormData, key: string) {
-  return String(formData.get(key) ?? "").trim();
-}
-
-function makeSlug(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
-
-async function requireAdmin() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user || !adminEmail || user.email?.toLowerCase() !== adminEmail.toLowerCase()) {
-    redirect("/editwoi/login");
+export async function save(form:FormData){
+  const db=await admin();
+  const id=String(form.get("id")||"");
+  const revision=Number(form.get("revision"));
+  const category=String(form.get("category"));
+  const home=category==="site";
+  if(!home && !categories.some(c=>c.slug===category)) return "Select a category.";
+  const intent=form.get("intent");
+  let changes;
+  if(intent==="trash"||intent==="restore"){
+    if(!id || home) return "Invalid action.";
+    changes={status:intent==="trash"?"trash":"draft"};
+  }else{
+    try{
+      changes={...readForm(form,home),category,status:home||intent==="publish"?"published":"draft"};
+    }catch(e){return e instanceof Error?e.message:"Check the form.";}
   }
-  return supabase;
+  const table=db.from("editor_entries");
+  const query=id?table.update({...changes,revision:revision+1}).eq("id",id).eq("revision",revision).eq("category",category):table.insert(changes);
+  const {data,error}=await query.select("id").maybeSingle();
+  if(error?.code==="23505") return "This URL already exists. Check Trash or choose a different slug.";
+  if(error) return "Save failed. Check your connection and editor permissions.";
+  if(!data) return "This entry changed elsewhere. Reload before saving.";
+  revalidatePath("/","layout");
+  redirect("/editwoi?saved=1");
 }
-
-export async function createOutfit(formData: FormData) {
-  const supabase = await requireAdmin();
-  const title = text(formData, "title");
-  if (!title) throw new Error("An outfit title is required.");
-  const slug = makeSlug(text(formData, "slug") || title);
-  const status = text(formData, "status") === "published" ? "published" : "draft";
-  const { data: outfit, error } = await supabase.from("outfits").insert({
-    title, slug, status, mood: text(formData, "mood") || null,
-    description: text(formData, "description") || null,
-    image_url: text(formData, "image_url") || null,
-    palette: text(formData, "palette") || "#d6c3a1",
-  }).select("id").single();
-  if (error) throw error;
-
-  for (let position = 1; position <= 6; position += 1) {
-    const productTitle = text(formData, `product_title_${position}`);
-    if (!productTitle) continue;
-    const { data: product, error: productError } = await supabase.from("products").insert({
-      title: productTitle,
-      category: text(formData, `product_category_${position}`) || null,
-      note: text(formData, `product_note_${position}`) || null,
-      affiliate_url: text(formData, `product_url_${position}`) || null,
-      image_url: text(formData, `product_image_${position}`) || null,
-    }).select("id").single();
-    if (productError) throw productError;
-    const { error: itemError } = await supabase.from("outfit_items").insert({ outfit_id: outfit.id, product_id: product.id, position });
-    if (itemError) throw itemError;
-  }
-  revalidatePath("/"); revalidatePath("/fashion");
-  redirect("/editwoi");
+export async function signOut(){
+  const db=await admin();
+  await db.auth.signOut({scope:"local"});
+  redirect("/editwoi/login");
 }
-
