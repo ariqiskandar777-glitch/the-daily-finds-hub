@@ -1,3 +1,4 @@
+import SiteFooter from "@/app/site-footer";
 import { published } from "@/lib/entries";
 import Stories from "@/components/stories";
 import {homeDefaults} from "@/lib/editor";
@@ -8,7 +9,7 @@ import { categories } from "@/lib/categories";
 export default async function Home() {
   const [[home],stories]=await Promise.all([published("site","homepage"),published()]);
   const copy={...homeDefaults,...home?.body};
-  return <main className="overflow-hidden bg-[#f8f6f1] text-[#1d1d1b]">
+  return <><main className="overflow-hidden bg-[#f8f6f1] text-[#1d1d1b]">
     <div className="bg-[#1d1d1b] px-4 py-3 text-center text-[10px] uppercase tracking-[.14em] text-[#f8f6f1]">{copy.banner} <Link href="/fashion" className="ml-3 text-[#d9e179]">Explore the edit ↓</Link></div>
     <SiteNav />
     <section id="top" className="mx-auto grid min-h-[600px] w-[min(1240px,calc(100%-48px))] grid-cols-1 gap-12 py-12 md:grid-cols-2 md:items-center md:gap-[8%] md:py-16">
@@ -22,6 +23,5 @@ export default async function Home() {
     </section>
     <section id="journal" className="bg-[#ef8b70] py-24"><div className="mx-auto w-[min(1240px,calc(100%-48px))]"><p className="mb-10 text-[10px] font-bold uppercase tracking-[.16em]">A daily point of view</p><p className="font-serif text-[clamp(68px,10vw,150px)] leading-[.72] tracking-[-.1em]">Less <em>more.</em><br />More <em>you.</em></p><p className="ml-auto mt-12 max-w-sm text-sm leading-6">{copy.journal}</p></div></section>
     <section id="soon" className="mx-auto w-[min(1240px,calc(100%-48px))] py-24"><p className="mb-10 text-[10px] font-bold uppercase tracking-[.16em]">Explore more</p>{["Travel", "Technology", "Sport"].map((item, i) => <Link href={item === "Technology" ? "/tech" : item === "Sport" ? "/sports" : "/travel"} className="flex items-center justify-between border-t border-black py-4 last:border-b" key={item}><h2 className="font-serif text-[clamp(50px,7vw,88px)] leading-none tracking-[-.08em]">{item}</h2><span className="text-[11px] tracking-[.16em]">0{i + 2}</span></Link>)}</section>
-    <footer id="about" className="bg-[#1d1d1b] py-12 text-[#f8f6f1]"><div className="mx-auto flex w-[min(1240px,calc(100%-48px))] flex-col gap-7 md:flex-row md:items-end md:justify-between"><p className="font-serif text-3xl font-bold leading-[.72] tracking-[-.1em]">The Daily<br />Finds Hub</p><p className="text-[10px] uppercase tracking-[.13em]">{copy.footer}</p><p className="text-[10px] uppercase tracking-[.13em]">© {new Date().getFullYear()}</p></div></footer>
-  </main>;
+  </main><SiteFooter tagline={copy.footer}/></>;
 }
