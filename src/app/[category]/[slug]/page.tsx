@@ -1,3 +1,4 @@
+import SiteFooter from "@/app/site-footer";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import SiteNav from "@/components/site-nav";
@@ -19,7 +20,7 @@ export async function generateMetadata({params}:Props){
 export default async function Story({params}:Props){
   const {category,slug}=await params;
   const {title,body}=await load(category,slug);
-  return <main className="min-h-screen bg-[#f8f6f1] text-[#1d1d1b]"><SiteNav/>
+  return <><main className="min-h-screen bg-[#f8f6f1] text-[#1d1d1b]"><SiteNav/>
     <article className="mx-auto max-w-5xl px-6 py-12 wrap-anywhere">
       <header className="mb-12">
         <p className="text-xs uppercase tracking-widest">{body.mood||category}</p>
@@ -42,5 +43,5 @@ export default async function Story({params}:Props){
           </div>)}
         </div>}
       </section>)}
-    </article></main>
+    </article></main><SiteFooter/></>
 }
